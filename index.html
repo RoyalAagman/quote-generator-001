@@ -1,0 +1,360 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspirational Quote Generator</title>
+    <!-- CDN for Font Awesome for the copy icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Basic reset and typography */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px; /* Add some padding for smaller screens */
+            box-sizing: border-box; /* Include padding in element's total width and height */
+        }
+
+        /* Main container for centering content */
+        .container {
+            text-align: center;
+            max-width: 700px;
+            width: 100%; /* Ensure it takes full width on smaller screens, up to max-width */
+        }
+
+        /* Heading style */
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Quote box styling */
+        .quote-box {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Quote text styling */
+        .quote-text {
+            font-size: 1.8em;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: #555;
+            quotes: "“" "”" "‘" "’"; /* Custom quote marks for decoration */
+        }
+
+        .quote-text::before {
+            content: open-quote;
+            font-size: 1.2em; /* Larger quote mark */
+            margin-right: 5px;
+            vertical-align: top; /* Align with the top of the text */
+        }
+
+        .quote-text::after {
+            content: close-quote;
+            font-size: 1.2em; /* Larger quote mark */
+            margin-left: 5px;
+            vertical-align: bottom; /* Align with the bottom of the text */
+        }
+
+        /* Quote author styling */
+        .quote-author {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #777;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons container */
+        .buttons {
+            display: flex;
+            gap: 15px; /* Space between buttons */
+            margin-top: 20px;
+            flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+            justify-content: center;
+        }
+
+        /* General button styling */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Space between icon and text */
+            text-decoration: none; /* Remove underline for consistency */
+            flex-shrink: 0; /* Prevent buttons from shrinking */
+        }
+
+        /* Primary button style (New Quote) */
+        .btn-primary {
+            background-color: #2ecc71; /* Green */
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #27ae60; /* Darker green on hover */
+            transform: translateY(-2px); /* Slight lift effect */
+        }
+
+        /* Secondary button style (Copy Quote) */
+        .btn-secondary {
+            background-color: #3498db; /* Blue */
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9; /* Darker blue on hover */
+            transform: translateY(-2px); /* Slight lift effect */
+        }
+
+        /* Copy feedback message styling */
+        .copy-feedback {
+            position: absolute;
+            bottom: 20px;
+            background-color: rgba(0, 0, 0, 0.7); /* Dark background with transparency */
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none; /* Allows mouse events to pass through */
+            z-index: 10; /* Ensure it's above other elements */
+            white-space: nowrap; /* Prevent text from wrapping */
+        }
+
+        .copy-feedback.show {
+            opacity: 1; /* Show when 'show' class is added */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            .quote-box {
+                padding: 30px 20px; /* Adjust padding for smaller screens */
+                min-height: 200px;
+            }
+            .quote-text {
+                font-size: 1.4em;
+                margin-bottom: 20px;
+            }
+            .quote-text::before, .quote-text::after {
+                font-size: 1em; /* Smaller quote marks on smaller screens */
+            }
+            .quote-author {
+                font-size: 1em;
+                margin-bottom: 20px;
+            }
+            .buttons {
+                flex-direction: column; /* Stack buttons vertically */
+                gap: 10px;
+            }
+            .btn {
+                width: 100%; /* Make buttons take full width */
+                justify-content: center; /* Center content within buttons */
+            }
+            .copy-feedback {
+                width: calc(100% - 40px); /* Adjust width to fit within container padding */
+                left: 20px;
+                right: 20px;
+                box-sizing: border-box;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Inspirational Quote Generator</h1>
+        <div class="quote-box">
+            <!-- Quote text will be displayed here -->
+            <p class="quote-text" id="quoteText"></p>
+            <!-- Quote author will be displayed here -->
+            <p class="quote-author" id="quoteAuthor"></p>
+            <div class="buttons">
+                <!-- Button to get a new random quote -->
+                <button id="newQuoteBtn" class="btn btn-primary">New Quote</button>
+                <!-- Button to copy the current quote to clipboard -->
+                <button id="copyQuoteBtn" class="btn btn-secondary">
+                    <i class="fas fa-copy"></i> Copy Quote
+                </button>
+            </div>
+            <!-- Feedback message for copy-to-clipboard -->
+            <div id="copyFeedback" class="copy-feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        // Array of inspirational quotes with text and author
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs"
+            },
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt"
+            },
+            {
+                text: "The future belongs to those who believe in the beauty of their dreams.",
+                author: "Eleanor Roosevelt"
+            },
+            {
+                text: "It is during our darkest moments that we must focus to see the light.",
+                author: "Aristotle Onassis"
+            },
+            {
+                text: "Strive not to be a success, but rather to be of value.",
+                author: "Albert Einstein"
+            },
+            {
+                text: "The best way to predict the future is to create it.",
+                author: "Peter Drucker"
+            },
+            {
+                text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+                author: "Winston S. Churchill"
+            },
+            {
+                text: "The only limit to our realization of tomorrow will be our doubts of today.",
+                author: "Franklin D. Roosevelt"
+            },
+            {
+                text: "What you get by achieving your goals is not as important as what you become by achieving your goals.",
+                author: "Zig Ziglar"
+            },
+            {
+                text: "The mind is everything. What you think you become.",
+                author: "Buddha"
+            },
+            {
+                text: "The journey of a thousand miles begins with a single step.",
+                author: "Lao Tzu"
+            },
+            {
+                text: "The only impossible journey is the one you never begin.",
+                author: "Tony Robbins"
+            },
+            {
+                text: "Start where you are. Use what you have. Do what you can.",
+                author: "Arthur Ashe"
+            },
+            {
+                text: "Act as if what you do makes a difference. It does.",
+                author: "William James"
+            }
+        ];
+
+        // Get references to DOM elements
+        const quoteTextElement = document.getElementById('quoteText');
+        const quoteAuthorElement = document.getElementById('quoteAuthor');
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+        const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+        const copyFeedbackElement = document.getElementById('copyFeedback');
+
+        // Variable to store the currently displayed quote, useful for copy functionality
+        let currentQuote = { text: "", author: "" };
+
+        /**
+         * Selects a random quote from the `quotes` array and displays it on the page.
+         * Includes error handling for an empty `quotes` array.
+         */
+        function displayRandomQuote() {
+            // Handle the edge case where no quotes are available
+            if (quotes.length === 0) {
+                quoteTextElement.textContent = "No quotes available. Please add some!";
+                quoteAuthorElement.textContent = "";
+                currentQuote = { text: "", author: "" }; // Clear current quote
+                return;
+            }
+
+            // Generate a random index to pick a quote
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            currentQuote = quotes[randomIndex]; // Store the chosen quote
+
+            // Update the DOM with the new quote and author
+            quoteTextElement.textContent = currentQuote.text;
+            quoteAuthorElement.textContent = `- ${currentQuote.author}`;
+        }
+
+        /**
+         * Copies the text of the currently displayed quote to the user's clipboard.
+         * Provides visual feedback to the user regarding the success or failure of the operation.
+         * Uses the modern Clipboard API (`navigator.clipboard.writeText`).
+         */
+        async function copyQuoteToClipboard() {
+            // Check if there's a quote to copy
+            if (!currentQuote.text) {
+                showCopyFeedback("No quote to copy!", false);
+                return;
+            }
+
+            try {
+                // Attempt to write the quote text to the clipboard
+                await navigator.clipboard.writeText(currentQuote.text);
+                showCopyFeedback("Quote copied to clipboard!", true);
+            } catch (err) {
+                // Handle potential errors (e.g., user denied clipboard access, browser security restrictions)
+                console.error('Failed to copy quote: ', err);
+                showCopyFeedback("Failed to copy quote. Please try again or copy manually.", false);
+            }
+        }
+
+        /**
+         * Displays a temporary feedback message to the user, typically after a copy operation.
+         * The message fades out after a short duration.
+         * @param {string} message - The text message to display.
+         * @param {boolean} isSuccess - True if the operation was successful (influences color), false otherwise.
+         */
+        function showCopyFeedback(message, isSuccess) {
+            copyFeedbackElement.textContent = message;
+            copyFeedbackElement.classList.add('show'); // Make the feedback visible
+
+            // Set background color based on success or failure for better visual cue
+            if (isSuccess) {
+                copyFeedbackElement.style.backgroundColor = 'rgba(46, 204, 113, 0.8)'; // Green for success
+            } else {
+                copyFeedbackElement.style.backgroundColor = 'rgba(231, 76, 60, 0.8)'; // Red for failure
+            }
+
+            // Hide the feedback message after 2 seconds
+            setTimeout(() => {
+                copyFeedbackElement.classList.remove('show');
+                copyFeedbackElement.style.backgroundColor = ''; // Reset background color
+            }, 2000); // 2000 milliseconds = 2 seconds
+        }
+
+        // Add event listeners to the buttons
+        newQuoteBtn.addEventListener('click', displayRandomQuote);
+        copyQuoteBtn.addEventListener('click', copyQuoteToClipboard);
+
+        // Display an initial quote when the page finishes loading
+        document.addEventListener('DOMContentLoaded', displayRandomQuote);
+    </script>
+</body>
+</html>
